@@ -21,3 +21,4 @@ URL frontend đã dùng để kiểm tra là http://localhost:5173/.
 - **Tổng quan quản trị.** Hiển thị doanh thu gồm phí vận chuyển của các đơn chưa hủy, tổng số đơn hàng và danh sách sản phẩm còn từ 0 đến 3 chiếc.
 - **Hủy đơn và hoàn kho.** Quản trị viên có thể hủy đơn ở trạng thái Mới. Sau khi xác nhận hủy, số lượng đã đặt được cộng lại vào tồn kho.
 - **Tra cứu đơn hàng.** Khách có thể nhập số điện thoại đã dùng khi đặt hàng để xem mã đơn và trạng thái.
+- **Chi tiết đơn hàng trong Admin.** Bấm mã đơn để xem thông tin nhận hàng, sản phẩm, trạng thái và tổng tiền.

@@ -32,6 +32,7 @@ function StatusBadge({ status }: { status: string }) {
 
 export function AdminOrders() {
   const [orders, setOrders] = useState<Order[]>([]);
+  const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null);
   const [statusFilter, setStatusFilter] = useState("");
   const [cancellingId, setCancellingId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
@@ -45,6 +46,8 @@ export function AdminOrders() {
   const visibleOrders = statusFilter
     ? orders.filter((order) => order.status === statusFilter)
     : orders;
+  
+  const selectedOrder = orders.find((order) => order.id === selectedOrderId);
 
   async function handleCancel(order: Order) {
     if (!window.confirm(`Hủy đơn ${order.order_code} và hoàn lại tồn kho?`)) {
@@ -89,6 +92,41 @@ export function AdminOrders() {
       {!loading && visibleOrders.length === 0 && (
         <p style={{ opacity: 0.6 }}>Không có đơn hàng phù hợp.</p>
       )}
+      {selectedOrder && (
+        <section className="card" style={{ padding: 24, marginBottom: 20 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 16 }}>
+            <h2>Chi tiết đơn {selectedOrder.order_code}</h2>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => setSelectedOrderId(null)}
+            >
+              Đóng
+            </button>
+          </div>
+
+          <p><strong>Họ tên:</strong> {selectedOrder.customer_name}</p>
+          <p><strong>Số điện thoại:</strong> {selectedOrder.customer_phone}</p>
+          <p><strong>Email:</strong> {selectedOrder.customer_email}</p>
+          <p><strong>Địa chỉ:</strong> {selectedOrder.customer_address}</p>
+          <p><strong>Trạng thái:</strong> <StatusBadge status={selectedOrder.status} /></p>
+
+          <h3 style={{ marginTop: 16 }}>Sản phẩm</h3>
+          <ul style={{ paddingLeft: 24 }}>
+            {selectedOrder.lines.map((line) => (
+              <li key={line.product_id}>
+                {line.product_name} × {line.quantity}
+                {" — "}
+                {formatVND(line.unit_price)} mỗi chiếc
+              </li>
+            ))}
+          </ul>
+
+          <p><strong>Tạm tính:</strong> {formatVND(selectedOrder.subtotal)}</p>
+          <p><strong>Phí vận chuyển:</strong> {formatVND(selectedOrder.shipping_fee)}</p>
+          <p><strong>Tổng tiền:</strong> {formatVND(selectedOrder.total)}</p>
+        </section>
+      )}
       {visibleOrders.length > 0 && (
         <div className="card">
           <table className="data-table">
@@ -107,12 +145,17 @@ export function AdminOrders() {
               {visibleOrders.map((o) => (
                 <tr key={o.id} data-testid={`order-row-${o.order_code}`}>
                   <td>
-                    <span
-                      style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.85rem", fontWeight: 600 }}
+                    <button
+                      type="button"
+                      className="btn btn-ghost"
                       data-testid={`order-code-${o.order_code}`}
+                      aria-expanded={selectedOrderId === o.id}
+                      onClick={() =>
+                        setSelectedOrderId((current) => (current === o.id ? null : o.id))
+                      }
                     >
                       {o.order_code}
-                    </span>
+                    </button>
                   </td>
                   <td>
                     <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>{o.customer_name}</div>
