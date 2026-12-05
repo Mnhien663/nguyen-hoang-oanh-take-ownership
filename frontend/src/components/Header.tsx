@@ -18,11 +18,8 @@ export function Header() {
           <Link to="/order-lookup" className="nav-link">
             Tra cứu đơn
           </Link>
-          <Link to="/admin/products" className="nav-link">
-            Sản phẩm
-          </Link>
-          <Link to="/admin/orders" className="nav-link">
-            Đơn hàng
+          <Link to="/admin/overview" className="nav-link">
+            Quản trị
           </Link>
           <Link to="/cart" className="nav-link cart-link" data-testid="cart-nav-link">
             Giỏ hàng

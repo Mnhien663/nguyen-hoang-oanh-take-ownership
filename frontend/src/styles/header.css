@@ -1,5 +1,5 @@
 .site-header {
-  background: #fff;
+  background: #073B4C;
   box-shadow: 0 1px 4px rgba(7, 59, 76, 0.08);
   position: sticky;
   top: 0;
@@ -21,7 +21,7 @@
   font-family: "Instrument Sans", sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #073B4C;
+  color: #FFFFFF;
   text-decoration: none;
   letter-spacing: -0.01em;
 }
@@ -36,13 +36,14 @@
   font-family: "Instrument Sans", sans-serif;
   font-size: 0.95rem;
   font-weight: 500;
-  color: #073B4C;
+  color: #CDD8DB;
   text-decoration: none;
-  opacity: 0.75;
+  opacity: 1;
   transition: opacity 0.15s;
 }
 
 .nav-link:hover {
+  color: #FFFFFF;
   opacity: 1;
 }
 
