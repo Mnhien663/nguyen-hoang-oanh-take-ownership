@@ -1,0 +1,33 @@
+import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+import "../styles/header.css";
+
+export function Header() {
+  const { totalUnits } = useCart();
+
+  return (
+    <header className="site-header">
+      <div className="header-inner">
+        <Link to="/" className="header-logo">
+          Take Ownership
+        </Link>
+        <nav className="header-nav">
+          <Link to="/" className="nav-link">
+            Cửa hàng
+          </Link>
+          <Link to="/admin/products" className="nav-link">
+            Admin
+          </Link>
+          <Link to="/cart" className="nav-link cart-link" data-testid="cart-nav-link">
+            Giỏ hàng
+            {totalUnits > 0 && (
+              <span className="cart-badge" data-testid="cart-badge">
+                {totalUnits}
+              </span>
+            )}
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}
