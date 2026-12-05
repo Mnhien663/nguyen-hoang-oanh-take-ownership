@@ -117,11 +117,8 @@ export function ProductPage() {
 
           <p style={{ fontSize: "0.875rem" }}>
             <strong>Tồn kho:</strong>{" "}
-            {soldOut ? (
-              <span className="badge-sold-out">Sold out</span>
-            ) : (
-              <span data-testid="product-stock">{product.stock} chiếc</span>
-            )}
+            <span data-testid="product-stock">{product.stock} chiếc</span>
+            {soldOut && <span className="badge-sold-out"> Sold out</span>}
           </p>
 
           {!soldOut && (
