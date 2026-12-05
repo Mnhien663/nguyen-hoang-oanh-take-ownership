@@ -2,7 +2,7 @@
 
 ## Chạy ứng dụng
 Từ thư mục gốc, chạy npm install rồi npm run dev.
-URL frontend đã dùng để kiểm tra: http://localhost:5180/
+URL frontend đã dùng để kiểm tra: http://localhost:5173/
 
 ## Kết quả kiểm tra
 Đã thử trên trình duyệt: xem sản phẩm, thêm vào giỏ, đặt hàng, nhận mã đơn, kiểm tra tồn kho giảm và xem đơn trong trang quản trị.
