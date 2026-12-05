@@ -15,3 +15,11 @@
 **Context**: Delivery Planning — chờ approval từ người dùng
 
 ---
+
+## Implementation — Milestone 1 (Home + Backend)
+**Timestamp**: 2025-01-31T00:03:00Z
+**User Message**: "APPROVE. Mình duyệt kế hoạch. Trước tiên, hãy lưu bản Requirements đã soạn vào agentworks-docs/requirements.md... Bắt đầu triển khai theo kế hoạch từ mốc đầu: chạy được npm install và npm run dev ở thư mục gốc, mở trang chủ thấy đủ 10 sản phẩm từ backend cùng ảnh."
+**Agent Reply**: Triển khai hoàn tất Bước 1–6 (tất cả file). pytest 17/17 pass. Vitest 10/10 pass. Backend trả 10 sản phẩm + tất cả ảnh 200 OK. Frontend chạy tại localhost:5173.
+**Context**: Milestone 1 đạt — chờ user kiểm tra và commit.
+
+---
