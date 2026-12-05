@@ -16,8 +16,19 @@ type FieldErrors = Partial<Record<keyof FormState, string>>;
 function validateForm(form: FormState): FieldErrors {
   const errors: FieldErrors = {};
   if (!form.customer_name.trim()) errors.customer_name = "Vui lòng nhập họ tên.";
-  if (!form.customer_phone.trim()) errors.customer_phone = "Vui lòng nhập số điện thoại.";
-  if (!form.customer_email.trim()) errors.customer_email = "Vui lòng nhập email.";
+  const phone = form.customer_phone.trim();
+  if (!phone) {
+    errors.customer_phone = "Vui lòng nhập số điện thoại.";
+  } else if (!/^0\d{9}$/.test(phone)) {
+    errors.customer_phone = "Số điện thoại phải có 10 chữ số và bắt đầu bằng 0.";
+  }
+
+  const email = form.customer_email.trim();
+  if (!email) {
+    errors.customer_email = "Vui lòng nhập email.";
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.customer_email = "Email không đúng định dạng.";
+  }
   if (!form.customer_address.trim()) errors.customer_address = "Vui lòng nhập địa chỉ.";
   return errors;
 }

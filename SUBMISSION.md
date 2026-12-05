@@ -1,14 +1,20 @@
 ﻿# Take Ownership
 
 ## Chạy ứng dụng
-Từ thư mục gốc, chạy npm install rồi npm run dev.
-URL frontend đã dùng để kiểm tra: http://localhost:5173/
+
+Từ thư mục gốc, chạy `npm install`, sau đó chạy `npm run dev`.
+URL frontend đã dùng để kiểm tra là http://localhost:5173/.
 
 ## Kết quả kiểm tra
+
 Đã thử trên trình duyệt: xem sản phẩm, thêm vào giỏ, đặt hàng, nhận mã đơn, kiểm tra tồn kho giảm và xem đơn trong trang quản trị.
-Giỏ hàng giữ nguyên số lượng sau khi tải lại trang
-Backend: 17/17 test đạt. Frontend: 10/10 test đạt. E2E 3/3 test đạt.
+
+- Backend: 17/17 test đạt.
+- Frontend: 10/10 test đạt.
+- E2E: 3/3 test đạt.
 
 ## Phần làm thêm
-Giỏ hàng được lưu bằng localStorage. Sau khi tải lại trang, các sản phẩm và số lượng đã chọn vẫn được giữ nguyên.
-Sắp xếp sản phẩm theo giá tăng hoặc giảm, kết hợp được với bộ lọc
+
+- **Giữ giỏ hàng sau khi tải lại trang.** Giỏ hàng được lưu bằng `localStorage`, nên các sản phẩm và số lượng đã chọn vẫn còn sau khi nhấn F5.
+- **Sắp xếp sản phẩm theo giá.** Có thể sắp xếp theo giá tăng hoặc giảm và kết hợp với bộ lọc.
+- **Kiểm tra thông tin liên hệ khi đặt hàng.** Số điện thoại phải có 10 chữ số và bắt đầu bằng `0`. Nếu số điện thoại hoặc email sai định dạng, form báo lỗi và chưa tạo đơn.
