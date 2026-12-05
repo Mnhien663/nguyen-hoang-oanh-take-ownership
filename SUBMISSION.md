@@ -18,3 +18,4 @@ URL frontend đã dùng để kiểm tra là http://localhost:5173/.
 - **Giữ giỏ hàng sau khi tải lại trang.** Giỏ hàng được lưu bằng `localStorage`, nên các sản phẩm và số lượng đã chọn vẫn còn sau khi nhấn F5.
 - **Sắp xếp sản phẩm theo giá.** Có thể sắp xếp theo giá tăng hoặc giảm và kết hợp với bộ lọc.
 - **Kiểm tra thông tin liên hệ khi đặt hàng.** Số điện thoại phải có 10 chữ số và bắt đầu bằng `0`. Nếu số điện thoại hoặc email sai định dạng, form báo lỗi và chưa tạo đơn.
+- **Tổng quan quản trị.** Hiển thị doanh thu gồm phí vận chuyển của các đơn chưa hủy, tổng số đơn hàng và danh sách sản phẩm còn từ 0 đến 3 chiếc.

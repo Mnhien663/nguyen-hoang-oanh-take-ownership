@@ -8,6 +8,7 @@ import { Checkout } from "./pages/Checkout";
 import { Confirmation } from "./pages/Confirmation";
 import { AdminProducts } from "./pages/AdminProducts";
 import { AdminOrders } from "./pages/AdminOrders";
+import { AdminOverview } from "./pages/AdminOverview";
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/confirmation" element={<Confirmation />} />
           <Route path="/admin/products" element={<AdminProducts />} />
           <Route path="/admin/orders" element={<AdminOrders />} />
+          <Route path="/admin/overview" element={<AdminOverview />} />
         </Routes>
       </CartProvider>
     </BrowserRouter>

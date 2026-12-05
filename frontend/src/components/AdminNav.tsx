@@ -12,6 +12,7 @@ export function AdminNav() {
       }}
     >
       {[
+        { to: "/admin/overview", label: "Tổng quan" },
         { to: "/admin/products", label: "Sản phẩm" },
         { to: "/admin/orders", label: "Đơn hàng" },
       ].map(({ to, label }) => (
