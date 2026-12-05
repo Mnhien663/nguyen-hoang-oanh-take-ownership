@@ -23,11 +23,9 @@ export function Header() {
           </Link>
           <Link to="/cart" className="nav-link cart-link" data-testid="cart-nav-link">
             Giỏ hàng
-            {totalUnits > 0 && (
-              <span className="cart-badge" data-testid="cart-badge">
-                {totalUnits}
-              </span>
-            )}
+            <span className="cart-badge" data-testid="cart-badge">
+              {totalUnits}
+            </span>
           </Link>
         </nav>
       </div>
