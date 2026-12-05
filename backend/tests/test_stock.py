@@ -32,10 +32,10 @@ class TestOrderPlacement:
 
     def test_place_order_decrements_stock(self, test_db):
         # d05 = Google Pixel 6, stock 8
-        before = self.client.get("/products/d05").json()
+        before = self.client.get("/api/products/d05").json()
         initial_stock = before["stock"]
 
-        resp = self.client.post("/orders", json={
+        resp = self.client.post("/api/orders", json={
             "customer_name": "Nguyen Van A",
             "customer_phone": "0901234567",
             "customer_email": "a@example.com",
@@ -43,11 +43,11 @@ class TestOrderPlacement:
             "lines": [{"product_id": "d05", "quantity": 2}],
         })
         assert resp.status_code == 201
-        after = self.client.get("/products/d05").json()
+        after = self.client.get("/api/products/d05").json()
         assert after["stock"] == initial_stock - 2
 
     def test_order_appears_in_list(self, test_db):
-        resp = self.client.post("/orders", json={
+        resp = self.client.post("/api/orders", json={
             "customer_name": "Tran Thi B",
             "customer_phone": "0912345678",
             "customer_email": "b@example.com",
@@ -57,13 +57,13 @@ class TestOrderPlacement:
         assert resp.status_code == 201
         order_code = resp.json()["order_code"]
 
-        orders = self.client.get("/orders").json()
+        orders = self.client.get("/api/orders").json()
         codes = [o["order_code"] for o in orders]
         assert order_code in codes
 
     def test_reject_out_of_stock(self, test_db):
         # d03 = Dell XPS 13, stock 0
-        resp = self.client.post("/orders", json={
+        resp = self.client.post("/api/orders", json={
             "customer_name": "Le Van C",
             "customer_phone": "0923456789",
             "customer_email": "c@example.com",
@@ -74,7 +74,7 @@ class TestOrderPlacement:
 
     def test_reject_exceeding_stock(self, test_db):
         # d04 = iPhone 13 Pro, stock 3
-        resp = self.client.post("/orders", json={
+        resp = self.client.post("/api/orders", json={
             "customer_name": "Pham Thi D",
             "customer_phone": "0934567890",
             "customer_email": "d@example.com",

@@ -24,7 +24,12 @@ app = FastAPI(title="Take Ownership API", lifespan=lifespan)
 # ---------------------------------------------------------------------------
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:5180",
+        "http://127.0.0.1:5180",
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -39,8 +44,8 @@ app.mount("/images", StaticFiles(directory=str(IMAGES_DIR)), name="images")
 # ---------------------------------------------------------------------------
 # Routers
 # ---------------------------------------------------------------------------
-app.include_router(products_router)
-app.include_router(orders_router)
+app.include_router(products_router, prefix="/api")
+app.include_router(orders_router, prefix="/api")
 
 
 @app.get("/health")

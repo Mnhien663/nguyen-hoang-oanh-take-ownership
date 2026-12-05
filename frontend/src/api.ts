@@ -50,22 +50,22 @@ export interface Order {
 }
 
 export const getProducts = (): Promise<Product[]> =>
-  api.get<Product[]>("/products").then((r) => r.data);
+  api.get<Product[]>("/api/products").then((r) => r.data);
 
 export const getProduct = (id: string): Promise<Product> =>
-  api.get<Product>(`/products/${id}`).then((r) => r.data);
+  api.get<Product>(`/api/products/${id}`).then((r) => r.data);
 
 export const createProduct = (data: Omit<Product, "id">): Promise<Product> =>
-  api.post<Product>("/products", data).then((r) => r.data);
+  api.post<Product>("/api/products", data).then((r) => r.data);
 
 export const updateProduct = (
   id: string,
   data: Omit<Product, "id">
 ): Promise<Product> =>
-  api.put<Product>(`/products/${id}`, data).then((r) => r.data);
+  api.put<Product>(`/api/products/${id}`, data).then((r) => r.data);
 
 export const placeOrder = (data: OrderIn): Promise<Order> =>
-  api.post<Order>("/orders", data).then((r) => r.data);
+  api.post<Order>("/api/orders", data).then((r) => r.data);
 
 export const getOrders = (): Promise<Order[]> =>
-  api.get<Order[]>("/orders").then((r) => r.data);
+  api.get<Order[]>("/api/orders").then((r) => r.data);

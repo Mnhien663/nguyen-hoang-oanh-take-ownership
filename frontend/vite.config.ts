@@ -3,15 +3,16 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
-  const backendBase = env.VITE_API_BASE ?? "http://localhost:8000";
+  // Allow override via process.env (used by Playwright webServer env injection)
+  const backendBase =
+    process.env["VITE_API_BASE"] ?? env["VITE_API_BASE"] ?? "http://localhost:8000";
 
   return {
     plugins: [react()],
     server: {
       port: 5173,
       proxy: {
-        "/products": backendBase,
-        "/orders": backendBase,
+        "/api": backendBase,
         "/images": backendBase,
         "/health": backendBase,
       },
