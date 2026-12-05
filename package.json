@@ -14,7 +14,7 @@
     "test": "npm run test:backend && npm run test:frontend && npm run test:e2e",
     "test:backend": "uv run pytest backend/tests -v",
     "test:frontend": "npm run test --workspace=frontend",
-    "test:e2e": "npx playwright test"
+    "test:e2e": "node_modules\\.bin\\playwright.cmd test --config=e2e/playwright.config.ts"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",
