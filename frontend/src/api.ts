@@ -69,3 +69,7 @@ export const placeOrder = (data: OrderIn): Promise<Order> =>
 
 export const getOrders = (): Promise<Order[]> =>
   api.get<Order[]>("/api/orders").then((r) => r.data);
+
+export async function cancelOrder(id: number): Promise<void> {
+  await api.patch(`/api/orders/${id}/cancel`);
+}

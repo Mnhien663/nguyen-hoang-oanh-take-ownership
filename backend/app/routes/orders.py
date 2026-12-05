@@ -156,3 +156,31 @@ def list_orders():
             od["lines"] = [_row_to_dict(r) for r in lines_rows]
             result.append(od)
     return result
+
+@router.patch("/{order_id}/cancel")
+def cancel_order(order_id: int):
+    with engine.begin() as conn:
+        result = conn.execute(
+            orders.update()
+            .where(orders.c.id == order_id, orders.c.status == "New")
+            .values(status="Cancelled")
+        )
+
+        if result.rowcount != 1:
+            raise HTTPException(
+                status_code=409,
+                detail="Chỉ có thể hủy đơn đang ở trạng thái Mới.",
+            )
+
+        lines = conn.execute(
+            order_lines.select().where(order_lines.c.order_id == order_id)
+        ).mappings()
+
+        for line in lines:
+            conn.execute(
+                products.update()
+                .where(products.c.id == line["product_id"])
+                .values(stock=products.c.stock + line["quantity"])
+            )
+
+    return {"status": "Cancelled"}

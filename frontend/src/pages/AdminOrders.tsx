@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getOrders, Order } from "../api";
+import { cancelOrder, getOrders, Order } from "../api";
 import { formatVND } from "../utils/money";
 import { AdminNav } from "../components/AdminNav";
 
@@ -32,6 +32,8 @@ function StatusBadge({ status }: { status: string }) {
 
 export function AdminOrders() {
   const [orders, setOrders] = useState<Order[]>([]);
+  const [statusFilter, setStatusFilter] = useState("");
+  const [cancellingId, setCancellingId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -40,15 +42,54 @@ export function AdminOrders() {
       .finally(() => setLoading(false));
   }, []);
 
+  const visibleOrders = statusFilter
+    ? orders.filter((order) => order.status === statusFilter)
+    : orders;
+
+  async function handleCancel(order: Order) {
+    if (!window.confirm(`Hủy đơn ${order.order_code} và hoàn lại tồn kho?`)) {
+      return;
+    }
+
+    setCancellingId(order.id);
+    try {
+      await cancelOrder(order.id);
+      setOrders((current) =>
+        current.map((item) =>
+          item.id === order.id ? { ...item, status: "Cancelled" } : item
+        )
+      );
+    } catch {
+      window.alert("Không thể hủy đơn. Hãy tải lại trang để kiểm tra trạng thái.");
+    } finally {
+      setCancellingId(null);
+    }
+  }
+
   return (
     <div className="page-content">
       <AdminNav />
       <h1 className="page-title">Đơn hàng</h1>
+      <div style={{ marginBottom: 16 }}>
+      <label htmlFor="order-status-filter">Trạng thái</label>
+      <select
+        id="order-status-filter"
+        className="form-input"
+        value={statusFilter}
+        onChange={(event) => setStatusFilter(event.target.value)}
+      >
+        <option value="">Tất cả</option>
+        <option value="New">Mới</option>
+        <option value="Shipping">Đang giao</option>
+        <option value="Completed">Hoàn thành</option>
+        <option value="Cancelled">Đã hủy</option>
+      </select>
+    </div>
       {loading && <p style={{ opacity: 0.6 }}>Đang tải...</p>}
-      {!loading && orders.length === 0 && (
-        <p style={{ opacity: 0.6 }}>Chưa có đơn hàng nào.</p>
+      {!loading && visibleOrders.length === 0 && (
+        <p style={{ opacity: 0.6 }}>Không có đơn hàng phù hợp.</p>
       )}
-      {orders.length > 0 && (
+      {visibleOrders.length > 0 && (
         <div className="card">
           <table className="data-table">
             <thead>
@@ -59,10 +100,11 @@ export function AdminOrders() {
                 <th>Tổng tiền</th>
                 <th>Trạng thái</th>
                 <th>Ngày đặt</th>
+                <th>Thao tác</th>
               </tr>
             </thead>
             <tbody>
-              {orders.map((o) => (
+              {visibleOrders.map((o) => (
                 <tr key={o.id} data-testid={`order-row-${o.order_code}`}>
                   <td>
                     <span
@@ -89,6 +131,18 @@ export function AdminOrders() {
                   <td><StatusBadge status={o.status} /></td>
                   <td style={{ fontSize: "0.85rem", opacity: 0.7 }}>
                     {new Date(o.created_at).toLocaleDateString("vi-VN")}
+                  </td>
+                  <td>
+                    {o.status === "New" && (
+                      <button
+                        type="button"
+                        className="btn btn-ghost"
+                        disabled={cancellingId !== null}
+                        onClick={() => handleCancel(o)}
+                      >
+                        {cancellingId === o.id ? "Đang hủy..." : "Hủy đơn"}
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}
