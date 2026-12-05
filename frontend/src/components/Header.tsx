@@ -16,7 +16,10 @@ export function Header() {
             Cửa hàng
           </Link>
           <Link to="/admin/products" className="nav-link">
-            Admin
+            Sản phẩm
+          </Link>
+          <Link to="/admin/orders" className="nav-link">
+            Đơn hàng
           </Link>
           <Link to="/cart" className="nav-link cart-link" data-testid="cart-nav-link">
             Giỏ hàng

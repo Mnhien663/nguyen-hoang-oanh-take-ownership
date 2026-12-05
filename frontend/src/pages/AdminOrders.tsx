@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getOrders, Order } from "../api";
 import { formatVND } from "../utils/money";
+import { AdminNav } from "../components/AdminNav";
 
 const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
   New: { bg: "#118AB2", text: "#fff" },
@@ -41,6 +42,7 @@ export function AdminOrders() {
 
   return (
     <div className="page-content">
+      <AdminNav />
       <h1 className="page-title">Đơn hàng</h1>
       {loading && <p style={{ opacity: 0.6 }}>Đang tải...</p>}
       {!loading && orders.length === 0 && (

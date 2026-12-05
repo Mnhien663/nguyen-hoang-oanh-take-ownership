@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getProducts, createProduct, updateProduct, Product } from "../api";
 import { GradeBadge } from "../components/GradeBadge";
 import { formatVND } from "../utils/money";
+import { AdminNav } from "../components/AdminNav";
 
 const EMPTY_FORM: Omit<Product, "id"> = {
   name: "",
@@ -110,9 +111,9 @@ export function AdminProducts() {
 
   return (
     <div className="page-content">
+      <AdminNav />
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
-        <h1 className="page-title" style={{ marginBottom: 0 }}>Quản lý sản phẩm</h1>
-        <button className="btn btn-primary" onClick={openAdd} data-testid="add-product-btn">
+        <h1 className="page-title" style={{ marginBottom: 0 }}>Quản lý sản phẩm</h1>        <button className="btn btn-primary" onClick={openAdd} data-testid="add-product-btn">
           + Thêm sản phẩm
         </button>
       </div>
