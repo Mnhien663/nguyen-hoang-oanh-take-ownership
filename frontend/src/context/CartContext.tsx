@@ -3,6 +3,7 @@ import React, {
   useContext,
   useState,
   useCallback,
+  useEffect,
 } from "react";
 import type { Product } from "../api";
 
@@ -20,10 +21,39 @@ interface CartContextValue {
   clearCart: () => void;
 }
 
+const STORAGE_KEY = "to_cart";
+
+function loadFromStorage(): CartItem[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    return JSON.parse(raw) as CartItem[];
+  } catch {
+    return [];
+  }
+}
+
+function saveToStorage(items: CartItem[]): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  } catch {
+    // ignore storage errors (private browsing quota etc.)
+  }
+}
+
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const [items, setItems] = useState<CartItem[]>(() => loadFromStorage());
+
+  // Persist on every change; remove key entirely when cart is empty
+  useEffect(() => {
+    if (items.length === 0) {
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+    } else {
+      saveToStorage(items);
+    }
+  }, [items]);
 
   const totalUnits = items.reduce((sum, i) => sum + i.quantity, 0);
 
@@ -52,7 +82,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((prev) => prev.filter((i) => i.product.id !== productId));
   }, []);
 
-  const clearCart = useCallback(() => setItems([]), []);
+  const clearCart = useCallback(() => {
+    setItems([]);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+  }, []);
 
   return (
     <CartContext.Provider

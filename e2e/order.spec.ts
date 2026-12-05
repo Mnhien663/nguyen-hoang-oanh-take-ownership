@@ -64,6 +64,10 @@ test("checkout requires all fields", async ({ page }) => {
   // Add item first
   await page.goto("/products/d05");
   await page.locator('[data-testid="add-to-cart-btn"]').click();
+  // Wait for cart badge to confirm item is saved to localStorage before reload
+  await expect(page.locator('[data-testid="cart-badge"]')).toHaveText("1");
+
+  // Navigate to checkout via full page load — cart must survive from localStorage
   await page.goto("/checkout");
 
   // Submit empty form
