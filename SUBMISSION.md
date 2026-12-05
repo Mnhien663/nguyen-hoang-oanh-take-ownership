@@ -11,3 +11,4 @@ Backend: 17/17 test đạt. Frontend: 10/10 test đạt. E2E 3/3 test đạt.
 
 ## Phần làm thêm
 Giỏ hàng được lưu bằng localStorage. Sau khi tải lại trang, các sản phẩm và số lượng đã chọn vẫn được giữ nguyên.
+Sắp xếp sản phẩm theo giá tăng hoặc giảm, kết hợp được với bộ lọc

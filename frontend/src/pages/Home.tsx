@@ -21,12 +21,19 @@ const GRADES: { value: string; label: string }[] = [
   { value: "Parts", label: "Parts — For parts" },
 ];
 
+const SORTS: { value: string; label: string }[] = [
+  { value: "", label: "Mặc định" },
+  { value: "price_asc", label: "Giá thấp đến cao" },
+  { value: "price_desc", label: "Giá cao đến thấp" },
+];
+
 export function Home() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [grade, setGrade] = useState("");
+  const [sort, setSort] = useState("");
 
   useEffect(() => {
     getProducts()
@@ -40,6 +47,12 @@ export function Home() {
     const matchGrade = !grade || p.grade === grade;
     return matchSearch && matchCategory && matchGrade;
   });
+
+  const sorted = sort === ""
+    ? filtered
+    : [...filtered].sort((a, b) =>
+      sort === "price_asc" ? a.price - b.price : b.price - a.price
+    );
 
   return (
     <div className="page-content">
@@ -82,6 +95,19 @@ export function Home() {
             </option>
           ))}
         </select>
+        <select
+          className="form-input"
+          style={{ maxWidth: "200px" }}
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+          data-testid="sort-select"
+        >
+          {SORTS.map((s) => (
+            <option key={s.value} value={s.value}>
+              {s.label}
+            </option>
+          ))}
+        </select>
       </div>
 
       {loading && (
@@ -102,7 +128,7 @@ export function Home() {
           gap: "20px",
         }}
       >
-        {filtered.map((p) => (
+        {sorted.map((p) => (
           <Link
             key={p.id}
             to={`/products/${p.id}`}
@@ -119,12 +145,12 @@ export function Home() {
                 boxShadow: "0 1px 4px rgba(7,59,76,0.07)",
               }}
               onMouseEnter={(e) =>
-                (e.currentTarget.style.boxShadow =
-                  "0 4px 16px rgba(7,59,76,0.13)")
+              (e.currentTarget.style.boxShadow =
+                "0 4px 16px rgba(7,59,76,0.13)")
               }
               onMouseLeave={(e) =>
-                (e.currentTarget.style.boxShadow =
-                  "0 1px 4px rgba(7,59,76,0.07)")
+              (e.currentTarget.style.boxShadow =
+                "0 1px 4px rgba(7,59,76,0.07)")
               }
             >
               {/* Image */}
