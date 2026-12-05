@@ -15,6 +15,9 @@ export function Header() {
           <Link to="/" className="nav-link">
             Cửa hàng
           </Link>
+          <Link to="/order-lookup" className="nav-link">
+            Tra cứu đơn
+          </Link>
           <Link to="/admin/products" className="nav-link">
             Sản phẩm
           </Link>

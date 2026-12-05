@@ -73,3 +73,15 @@ export const getOrders = (): Promise<Order[]> =>
 export async function cancelOrder(id: number): Promise<void> {
   await api.patch(`/api/orders/${id}/cancel`);
 }
+
+export interface OrderLookupResult {
+  order_code: string;
+  status: string;
+}
+
+export async function lookupOrders(phone: string): Promise<OrderLookupResult[]> {
+  const response = await api.get<OrderLookupResult[]>("/api/orders/lookup", {
+    params: { phone },
+  });
+  return response.data;
+}

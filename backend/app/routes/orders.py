@@ -184,3 +184,22 @@ def cancel_order(order_id: int):
             )
 
     return {"status": "Cancelled"}
+
+@router.get("/lookup")
+def lookup_orders(phone: str):
+    phone = phone.strip()
+    if len(phone) != 10 or not phone.startswith("0") or not phone.isascii() or not phone.isdigit():
+        raise HTTPException(
+            status_code=422,
+            detail="Số điện thoại phải có 10 chữ số và bắt đầu bằng 0.",
+        )
+
+    statement = (
+        orders.select()
+        .with_only_columns(orders.c.order_code, orders.c.status)
+        .where(orders.c.customer_phone == phone)
+        .order_by(orders.c.created_at.desc(), orders.c.id.desc())
+    )
+
+    with engine.connect() as conn:
+        return [dict(row) for row in conn.execute(statement).mappings()]
